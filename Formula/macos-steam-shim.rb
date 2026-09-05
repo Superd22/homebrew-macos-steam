@@ -1,6 +1,6 @@
 # The brew formula — the SECOND adapter over the build/deploy seam (#34, #42).
 #
-# This file is a TEMPLATE. 0.3.1, https://github.com/Superd22/macos-steam/releases/download/v0.3.1/macos-steam-shim-0.3.1.tar.gz and a5ff3a30e04d2622390af298755b67403a72f705542ae319a65f981cee9a8672 are filled in by
+# This file is a TEMPLATE. 0.4.0, https://github.com/Superd22/macos-steam/releases/download/v0.4.0/macos-steam-shim-0.4.0.tar.gz and 9fb36264906568f0db7916958cf4d5d1b6b47f1b3c7e218cb1ddfe4fbe32a928 are filled in by
 # src/installer/packaging/render-formula.sh at release time and the result is pushed to the
 # tap, so the version a user installs is never typed by hand (#42's version
 # stamping rule: a version written in a second place is a version that lies).
@@ -25,9 +25,9 @@
 class MacosSteamShim < Formula
   desc "Play Windows-only Steam titles through the native macOS Steam client"
   homepage "https://github.com/Superd22/macos-steam"
-  url "https://github.com/Superd22/macos-steam/releases/download/v0.3.1/macos-steam-shim-0.3.1.tar.gz"
-  version "0.3.1"
-  sha256 "a5ff3a30e04d2622390af298755b67403a72f705542ae319a65f981cee9a8672"
+  url "https://github.com/Superd22/macos-steam/releases/download/v0.4.0/macos-steam-shim-0.4.0.tar.gz"
+  version "0.4.0"
+  sha256 "9fb36264906568f0db7916958cf4d5d1b6b47f1b3c7e218cb1ddfe4fbe32a928"
   license "AGPL-3.0-or-later"
 
   # The one prerequisite that leaves the README (#42): brew supplies the
@@ -126,7 +126,7 @@ class MacosSteamShim < Formula
   test do
     # The payload is self-describing: it states its own version, and that
     # version must be the one brew thinks it installed. This is the drift guard
-    # that catches a formula whose 0.3.1 was rendered against one tarball
+    # that catches a formula whose 0.4.0 was rendered against one tarball
     # and whose url pointed at another.
     assert_equal version.to_s, (libexec/"VERSION").read.strip
 
